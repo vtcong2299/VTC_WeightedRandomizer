@@ -4,6 +4,11 @@ Tất cả thay đổi đáng chú ý của VTC Weighted Randomizer được ghi
 Định dạng theo [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/),
 đánh số theo [Semantic Versioning](https://semver.org/lang/vi/).
 
+## [2.0.0] - 2026-12-02
+
+### Removed
+- `GetPerson`. Dùng `GetPercent`, cho cùng kết quả (0..100).
+
 ## [1.1.0] - 2026-12-02
 
 ### Added

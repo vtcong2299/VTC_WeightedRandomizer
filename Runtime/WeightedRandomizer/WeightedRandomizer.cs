@@ -252,9 +252,6 @@ namespace Vtcong.WeightedRandomization
 			return result;
 		}
 
-		[Obsolete("Dùng GetPercent.")]
-		public float GetPerson(T value) => GetPercent(value);
-
 		#endregion
 	}
 }
