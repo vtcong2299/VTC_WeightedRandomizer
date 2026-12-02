@@ -29,3 +29,30 @@ randomizer.AddOrUpdateValue("rare", 25);
 randomizer.AddOrUpdateValue("epic", 5);
 var reward = randomizer.GetRandom();
 ```
+
+### Xem tỉ lệ phần trăm
+
+```csharp
+randomizer.GetPercent("rare");        // 25 (0..100)
+randomizer.GetChance("rare");         // 0.25 (0..1)
+randomizer.GetPercentText("epic");    // "5.0%" (luôn dấu chấm thập phân)
+
+// cả bảng, làm tròn 1 chữ số, tổng luôn đúng 100: dùng để hiện bảng tỉ lệ rơi đồ
+foreach (var (value, percent) in randomizer.GetPercents(1))
+    Debug.Log($"{value}: {percent}%");
+```
+
+`GetPercents()` không tham số trả về phần trăm chưa làm tròn. Với 3 phần tử bằng nhau,
+`GetPercents(1)` ra 33.4 / 33.3 / 33.3 thay vì 33.3 × 3 = 99.9.
+
+### Lưu ý
+
+- Trọng số âm được coi là 0 (kèm cảnh báo): phần tử đó không bao giờ ra.
+- Tổng trọng số bằng 0 thì `GetRandom` báo lỗi và trả về `default`; `TryGetRandom(out value)` trả
+  về false mà không báo lỗi.
+- Seed (`new WeightedRandomizer<T>(10, seed)` hoặc `SetSeed`) dùng bộ random riêng: cùng seed và
+  cùng dữ liệu thì cùng chuỗi kết quả, không ảnh hưởng `UnityEngine.Random` của game.
+  `ClearSeed()` để quay lại `UnityEngine.Random`.
+- Tổng trọng số tính bằng `long` nên không tràn khi trọng số lớn. Sửa `Weight` trực tiếp qua
+  `ElementList` vẫn được tính đúng.
+- Thêm/bỏ phần tử: `AddOrUpdateValue`, `RemoveValue`, `Contains`, `ClearElementList`.
